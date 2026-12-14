@@ -19,7 +19,7 @@ export default function ContinueExploring({
   return (
     <nav
       aria-label="Continue exploring"
-      className="relative mt-32 border-t border-hair pt-14 sm:mt-44"
+      className="relative mt-32 pt-14 sm:mt-44"
     >
       {background ? (
         <div className="continue-bg" aria-hidden="true">

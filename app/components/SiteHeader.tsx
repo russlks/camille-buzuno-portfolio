@@ -10,7 +10,7 @@ export default function SiteHeader() {
   const sections = NAV.filter((item) => item.href !== "/");
 
   return (
-    <header className="sticky top-0 z-20 border-b border-hair bg-[var(--glass)] backdrop-blur-md">
+    <header className="sticky top-0 z-20 bg-[var(--glass)] backdrop-blur-md">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-6 px-6 py-4 sm:px-10">
         <Link href="/" className="flex items-baseline gap-3">
           <span className="text-sm font-medium tracking-tight text-fg">

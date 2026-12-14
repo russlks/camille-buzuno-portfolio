@@ -34,7 +34,7 @@ export default function ThemeToggle() {
       type="button"
       onClick={toggle}
       aria-label={`Switch to ${depth ? "light" : "depth"} theme`}
-      className="group flex items-center gap-2 border border-hair px-3 py-1.5 transition-colors hover:border-accent"
+      className="group flex items-center gap-2 px-1 py-1.5 transition-colors"
     >
       <span
         aria-hidden="true"

@@ -3011,3 +3011,190 @@ body {
     transform: none;
   }
 }
+
+/* ---------------------------------------------------------------------------
+   Asymmetric hang (test layout). Breaks out of the 1060px column to the full
+   window, pairs share a height (flex-grow = width/height ratio), rows hug
+   alternate edges, big air between rows. Frame/caption styles are reused.
+--------------------------------------------------------------------------- */
+.wk-hang {
+  --hang-pad: clamp(1rem, 4vw, 4rem);
+  --hang-gap: clamp(1.5rem, 6vw, 6rem);
+  --hang-h: clamp(240px, 42vw, 640px); /* max shared height of a pair */
+  position: relative;
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  padding: 0 var(--hang-pad);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(3.5rem, 9vw, 9rem);
+  margin-top: clamp(2.5rem, 5vw, 3.5rem);
+}
+.wk-hang-row {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--hang-gap);
+  width: min(100%, calc(var(--sum) * var(--hang-h) + var(--hang-gap)));
+}
+.wk-hang-row[data-count="1"] {
+  width: min(100%, calc(var(--sum) * var(--hang-h) * 1.1));
+}
+.wk-hang-row[data-side="right"] {
+  margin-left: auto;
+}
+.wk-hang-item {
+  flex: var(--ratio) 1 0;
+  min-width: 0;
+}
+.wk-hang .wk-card {
+  width: 100%;
+}
+@media (max-width: 680px) {
+  .wk-hang {
+    --hang-h: 70vw;
+  }
+  .wk-hang-row {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+  }
+  .wk-hang-row[data-side="right"] {
+    flex-direction: column-reverse;
+  }
+  .wk-hang-item:nth-child(odd) {
+    width: 78%;
+  }
+  .wk-hang-item:nth-child(even) {
+    width: 78%;
+    margin-left: auto;
+  }
+}
+@media (max-width: 680px) {
+  .wk-hang-item { flex: none; }
+}
+
+/* ---------------------------------------------------------------------------
+   Lighter archive header (test layout): smaller title, and the series panel
+   becomes a quiet hairline row instead of a grey card. Opening still works.
+--------------------------------------------------------------------------- */
+.works-title {
+  font-size: clamp(1.5rem, 2.6vw, 2.05rem);
+  letter-spacing: -0.015em;
+}
+.works-head {
+  gap: 0.45rem;
+}
+.wk-bar {
+  margin-top: clamp(1.1rem, 2vw, 1.6rem);
+  padding-bottom: 0.6rem;
+}
+.sp,
+.dark .sp,
+.sp:hover,
+.sp.is-open,
+.dark .sp.is-open {
+  --sp-bg: transparent;
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--hair);
+  border-radius: 0;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.sp-head {
+  padding: 0.85rem 0 0;
+  align-items: baseline;
+}
+.sp-head-text {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 1.1rem;
+}
+.sp-eyebrow {
+  order: 2;
+  font-size: 0.58rem;
+}
+.sp-title {
+  order: 1;
+  font-size: clamp(0.82rem, 1.1vw, 0.95rem);
+  font-weight: 400;
+  letter-spacing: 0.16em;
+}
+.sp-meta {
+  order: 3;
+  font-size: 0.58rem;
+  color: var(--faint);
+}
+.sp-arrow {
+  transform: scale(0.8);
+}
+.sp.is-open .sp-arrow {
+  transform: rotate(180deg) scale(0.8);
+}
+.wk-series-section:first-of-type {
+  margin-top: clamp(1.5rem, 3vw, 2.25rem);
+}
+.wk-series-section:first-of-type .sp {
+  border-top: 0;
+}
+.wk-series-section:first-of-type .sp-head {
+  padding-top: 0;
+}
+
+/* ---------------------------------------------------------------------------
+   No outlines (test): the site reads as a gallery, not an interface. Divider
+   hairlines and boxed cards go; spacing alone separates sections. Buttons
+   become quiet text links that underline on hover. Form fields keep a single
+   underline so they stay findable; painting frames are untouched.
+--------------------------------------------------------------------------- */
+.wk-bar,
+.wk-panel-inner,
+.wd-meta-row,
+.wd-nav,
+.wd-exh,
+.sp-facts,
+.cv-section,
+.nct-sheet,
+.svc-section-title,
+.svc-final {
+  border: 0;
+}
+.svc-card,
+.svc-consult,
+.wk-fchip,
+.dl-portfolio,
+.svc-cta--card {
+  border-color: transparent;
+}
+.svc-card:hover,
+.wk-fchip:hover {
+  border-color: transparent;
+}
+.wk-buy,
+.wd-buy .wk-buy,
+.dl-portfolio,
+.svc-cta--card {
+  border: 0;
+  border-radius: 0;
+  background: none;
+  padding-left: 0;
+  padding-right: 0;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+  text-underline-offset: 0.45em;
+  text-decoration-thickness: 1px;
+}
+.wk-buy:hover,
+.wk-buy:focus-visible,
+.dl-portfolio:hover,
+.dl-portfolio:focus-visible,
+.svc-cta--card:hover {
+  background: none;
+  text-decoration-color: currentColor;
+}
+.cv-link,
+.nct-open {
+  border-bottom-color: transparent;
+}
